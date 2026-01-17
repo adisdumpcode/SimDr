@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimDrive - Racing Simulator Rental</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: #1a1a1a;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding: 4rem 5%;
+            min-height: 70vh;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            border: 1px solid #e8e8e8;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            border: 2px solid #1a1a1a;
+            background: #1a1a1a;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .cta-button:hover {
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: #f9f9f9;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            background: #ffffff;
+            border: 1px solid #e8e8e8;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Packages Section */
+        .packages-section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .package-item {
+            border: 1px solid #e8e8e8;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .package-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            margin: 1rem 0;
+            font-weight: 300;
+        }
+
+        .package-duration {
+            font-size: 0.8rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-item ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .package-item li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .package-item li:last-child {
+            border-bottom: none;
+        }
+
+        .package-link {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #1a1a1a;
+            transition: opacity 0.3s ease;
+            display: inline-block;
+        }
+
+        .package-link:hover {
+            opacity: 0.6;
+        }
+
+        /* Booking Section */
+        .booking {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .booking h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .booking p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .booking-form {
+            display: flex;
+            max-width: 400px;
+            margin: 0 auto;
+            gap: 0.5rem;
+        }
+
+        .booking-form input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .booking-form button {
+            padding: 0.8rem 1.5rem;
+            background: #ffffff;
+            color: #1a1a1a;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .booking-form button:hover {
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #f0f0f0;
+            padding: 2rem 5%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        footer a {
+            color: #1a1a1a;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                min-height: auto;
+                padding: 3rem 5%;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            .features-grid,
+            .packages-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .booking-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SIMDRIVE</div>
+        <ul>
+            <li><a href="#packages">Paket</a></li>
+            <li><a href="#features">Fitur</a></li>
+            <li><a href="#booking">Pesan</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section with Image -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>F1 Racing Simulator</h1>
+            <p class="subtitle">Rasakan pengalaman balap profesional dengan simulator F1 tercanggih. Nikmati realistisme teknologi terkini dalam kenyamanan ruang Anda.</p>
+            <a href="#booking" class="cta-button">Pesan Sekarang</a>
+        </div>
+        <div class="hero-image-container">
+            <img src="F1-Racing-Simulator-1-Screen-Private-Event1.jpg" alt="F1 Racing Simulator" class="hero-image">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏁</div>
+                <h3>Realistis Ultra HD</h3>
+                <p>Grafis beresolusi tinggi dengan fisika balap yang akurat untuk pengalaman paling mendalam.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>Peralatan Premium</h3>
+                <p>Steering wheel profesional, pedal responsif, dan kursi racing untuk kontrol sempurna.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍💼</div>
+                <h3>Instruktur Berpengalaman</h3>
+                <p>Panduan dari profesional balap untuk memaksimalkan pengalaman Anda di simulasi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages-section" id="packages">
+        <h2 class="section-title">Paket Rental</h2>
+        <div class="packages-container">
+            <div class="package-item">
+                <h4>Casual Racer</h4>
+                <div class="package-duration">1 Jam</div>
+                <div class="price">Rp 150.000</div>
+                <ul>
+                    <li>✓ Akses Penuh Simulator</li>
+                    <li>✓ 5 Track Pilihan</li>
+                    <li>✓ Minuman Gratis</li>
+                    <li>✓ Helmet VR Optional</li>
+                </ul>
+                <a href="#" class="package-link">Pilih Paket →</a>
+            </div>
+            <div class="package-item">
+                <h4>Pro Championship</h4>
+                <div class="package-duration">3 Jam</div>
+                <div class="price">Rp 399.000</div>
+                <ul>
+                    <li>✓ Akses Unlimited Track</li>
+                    <li>✓ Video Tutorial Personal</li>
+                    <li>✓ Makanan & Minuman</li>
+                    <li>✓ Foto & Video Souvenir</li>
+                </ul>
+                <a href="#" class="package-link">Pilih Paket →</a>
+            </div>
+            <div class="package-item">
+                <h4>Elite Experience</h4>
+                <div class="package-duration">Full Day</div>
+                <div class="price">Rp 799.000</div>
+                <ul>
+                    <li>✓ 8 Jam Unlimited Racing</li>
+                    <li>✓ Private Instruktur</li>
+                    <li>✓ Meal & Premium Drinks</li>
+                    <li>✓ Professional Recording</li>
+                </ul>
+                <a href="#" class="package-link">Pilih Paket →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <h2>Jadwalkan Pengalaman Anda</h2>
+        <p>Pesan slot racing Anda hari ini dan nikmati pengalaman simulasi terbaik.</p>
+        <form class="booking-form">
+            <input type="email" placeholder="Email Anda" required>
+            <button type="submit">Pesan Sekarang</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SimDrive Racing Simulator. Hak cipta terlindungi.</p>
+        <div>
+            <a href="#">Privasi</a>
+            <a href="#">Syarat & Ketentuan</a>
+            <a href="#">Hubungi Kami</a>
+        </div>
+    </footer>
+</body>
+</html>
